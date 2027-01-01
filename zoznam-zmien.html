@@ -132,15 +132,125 @@ Vysunutie prípadného zoznamu argumentov pred odkaz na metódu:
 <div class="block">
 
 
-<h3>Verzia 2.28 (v procese vývoja)</h3>
+<h3>Verzia 2.30</h3>
 
-<p>(pracuje sa)</p>
+<p><b>Poznámka:</b> Väčšina zmien v tejto verzii bola vykonaná s asistenciou umelej inteligencie. (ChatGPT – GPT-6.3 Astra – stredná trieda v čase vydania tejto aktualizácie: 1. 1. 2027)</p>
+
+
+<h3>Verzia 2.29</h3>
+
+<p><b>Poznámka:</b> Väčšina zmien v tejto verzii bola vykonaná s asistenciou umelej inteligencie. (ChatGPT – GPT-6.3 Astra – stredná trieda v čase vydania tejto aktualizácie: 31. 12. 2026)</p>
+
+<ul>
+<li>Metódy <code>Súbor.kopíruj</code> a <code>Súbor.pripoj</code>
+overujú, či zdroj a cieľ neoznačujú ten istý súbor aj vtedy, keď
+sú zadané rôznymi cestami. Predchádza sa tým strate obsahu súboru
+pri kopírovaní a jeho neustálemu zväčšovaniu pri pripájaní.
+Opravené bolo aj hlásenie počtu prečítaných bajtov na konci
+porovnávania súborov.</li>
+
+<li>Pri ukladaní obrázkov a animácií vo formáte GIF sa kontroluje
+úspešnosť zápisu všetkých snímok aj ukončenia zápisu. Pôvodný
+súbor sa nahradí až po úspešnom zapísaní a zatvorení nového
+súboru. Do archívu sa obrázok pridá až po úspešnom zakódovaní.
+Pri zlyhaní zápisu GIFu vznikne výnimka <code>GRobotException</code>
+s identifikátorom <code>imageWriteFailed</code>.</li>
+
+<li>Pri čítaní číslovaných sekvencií obrázkov sa už neprítomnosť
+voliteľnej nultej snímky ani dosiahnutie konca sekvencie nezapisujú
+do denníka chýb. Odstránené boli aj nadbytočné chybové hlásenia
+pri vyhľadávaní obrázkov a zvukov v zdrojoch aplikácie.</li>
+
+<li>Metóda <code>Svet.hráZvukNaPozadí()</code> správne rozpozná
+zastavenie zvuku na pozadí aj po použití metódy <code>Zvuk.zastav()</code>
+alebo niektorého z variantov metódy <code>Svet.zastavZvuky</code>.</li>
+
+<li>Rolovanie obrázka a vypĺňanie plochy farbou už nezdieľajú
+pracovné údaje o rozmeroch obrázka. Pri vypĺňaní farbou bolo
+ošetrené súbežné používanie spoločného zásobníka a opravené
+jeho zväčšovanie pri vyčerpaní kapacity.</li>
+
+<li>Prepracovaný prenos obrázkov, kresieb SVG a zoznamov súborov
+prostredníctvom schránky. Kresba SVG sa poskytuje v kódovaní UTF-8.
+Ak prijímajúca aplikácia vyžiada súbor, vytvorí sa pre danú kresbu
+samostatný dočasný súbor. Predchádza sa tým prepísaniu inej kresby
+alebo existujúceho súboru s názvom <code>temp.svg</code>.</li>
+
+<li>Prepracovaný obrátený iterátor triedy <code>Zoznam</code>
+a výpočet priesečníka úsečiek v triede <code>Svet</code>.
+Pri prechádzaní zoznamu odzadu možno naďalej odoberať prvky
+prostredníctvom iterátora.</li>
+
+<li>Zrýchlená príprava tabuľky pravdepodobností binomického rozdelenia
+v triede <code>BinomialDistribution</code>. Váhy jednotlivých výsledkov
+sa počítajú postupne z predchádzajúcej váhy s použitím celočíselnej
+aritmetiky bez výpočtu faktoriálov. Zaokrúhľujú sa až výsledné
+kumulatívne pravdepodobnosti pri prevode na typ <code>double</code>.</li>
+
+<li>Opravené generovanie náhodných celých čísel vrátane intervalov
+zahŕňajúcich celý rozsah typu <code>long</code>. Upravený bol aj
+náhodný výber prvku zoznamu, generovanie šumu pri vlnení a plazme
+a výber náhodného smeru robota. Smery 0° a 360° už nezvyšujú
+pravdepodobnosť výberu toho istého smeru.</li>
+
+<li>V triede <code>CERNMersenneTwister</code> bolo opravené klonovanie
+a ošetrené súbežné používanie generátora viacerými vláknami.
+Pri vytváraní viacerých generátorov v tej istej milisekunde sa
+automaticky volia rôzne počiatočné hodnoty. Pribudla metóda
+<code>nextGaussian()</code> na generovanie hodnôt so štandardným
+normálnym rozdelením.</li>
+
+<li>Funkcie <code>rand</code>, <code>rnd</code> a <code>random</code>
+triedy <code>ExpressionProcessor</code> predvolene používajú generátor
+<code>CERNMersenneTwister</code>. Metódou <code>setGenerator</code>
+možno pre každý objekt spracúvajúci výrazy zvoliť vlastný generátor.
+Zmena sa prejaví aj pri ďalšom vyhodnotení už spracovaného výrazu.</li>
+
+<li>Upravené generovanie tónov a šumov. Časovanie tónov v triede
+<code>BeepChannel</code> sa odvodzuje od počtu vytváraných zvukových
+vzoriek. Ošetrené bolo otvorenie, zatvorenie a opätovné otvorenie
+zvukového kanála, voľba poradia bajtov zvukových údajov a práca
+s dočasnými súbormi pri ukladaní zvuku.</li>
+</ul>
+
+
+<h3>Verzia 2.28</h3>
+
+<p><b>Poznámka:</b> Väčšina zmien v tejto verzii bola vykonaná s asistenciou umelej inteligencie. (ChatGPT – GPT-6.3 Astra – stredná trieda v čase vydania tejto aktualizácie: 21. 12. 2026)</p>
 
 <p>Oprava otvárania lokálnych webových odkazov s mriežkou v metóde <code><a href="Svet.html#otvorWebovýOdkaz-java.lang.String-">otvorWebovýOdkaz</a></code>.</p>
 
 <p>Pridané ďalšie reakcie na úpravu textu na plátne. Pozri metódu: <code><a href="GRobot.html#upravText-java.lang.String-double-">upravText</a></code>.</p>
 
-<p>Pridané metódy na zmenu polohy a veľkosti okien (sveta aj vlastných).</p>
+<p>Pridané metódy na zistenie a nastavenie polohy a rozmerov okien (<a href="Svet.html">sveta</a> aj <a href="Okno.html">extra okien</a>): <code>polohaOkna</code> a <code>rozmeryOkna</code>. Každú súradnicu a každý rozmer je možné zistiť aj zmeniť samostatne metódami <code>polohaOknaX</code>, <code>polohaOknaY</code>, <code>šírkaOkna</code> a <code>výškaOkna</code>.</p>
+
+<p>Robot môže počas <a href="GRobot.html#upravText-java.lang.String-">úpravy textu na ploche</a> priebežne kontrolovať, čo používateľ píše. Reakciou <code><a href="GRobot.html#filtrujÚpravuTextu-java.lang.String-java.lang.String-">filtrujÚpravuTextu</a></code> môže navrhovanú zmenu prijať, odmietnuť alebo upraviť. Po každej skutočnej zmene textu sa vyvolá reakcia <code><a href="GRobot.html#zmenaUpravovanéhoTextu-java.lang.String-">zmenaUpravovanéhoTextu</a></code>. Obe reakcie sa vyvolávajú iba v robote, ktorý úpravu začal.</p>
+
+<p>Pri prvej úprave textu na ploche sa textový kurzor umiestni na koniec textu. Pri ďalších úpravách si pamätá svoju poslednú polohu.</p>
+
+<p>V triede <code><a href="Svet.html">Svet</a></code> bola nahradená implementácia <a href="Svet.html#perlin-double-double-double-">Perlinovho šumu</a>. Opravený bol výpočet hodnôt pri záporných súradniciach a nadväzovanie vzoru pri nastavenom <a href="Svet.html#opakovaniePerlina-int-">opakovaní</a>. <b>Upozornenie:</b> Pri rovnakých súradniciach môžu metódy <code>perlin</code> a <code>polPerlina</code> vracať iné hodnoty ako v predchádzajúcich verziách rámca. Zmení sa preto aj kresba textúr vytváraných pomocou týchto metód.</p>
+
+<p>V triede <code><a href="Obraazok.html">Obrázok</a></code> bolo upravené čítanie a ukladanie obrázkov a animácií vo formáte GIF. Pomocné triedy <code>GifDecoder</code> a <code>AnimatedGifEncoder</code> boli celé prepracované. Rámec používa vlastný dekodér formátov GIF87a a GIF89a, vlastný enkodér formátu GIF89a, vlastné implementácie kompresie a dekompresie údajov metódou LZW a vlastný spôsob výberu farieb do palety.</p>
+
+<ul>
+<li>Opravené bolo predčasné ukončenie čítania snímky po zaplnení slovníka LZW. V takom prípade sa zvyšok snímky mohol vyplniť prvou farbou palety.</li>
+<li>Opravené bolo poradie riadkov pri čítaní nízkych obrázkov s prekladanými riadkami a obnovovanie pozadia pri skladaní animácie zo snímok, ktoré zaberajú iba časť obrázka.</li>
+<li>Pri ukladaní sa veľkosť palety prispôsobuje počtu použitých farieb. Ak sa všetky farby zmestia do palety, zachovajú sa bez zmeny. Do palety sa zmestí najviac 256 farieb. Ak je potrebná priehľadnosť, jedna položka palety je vyhradená pre priehľadné body.</li>
+<li>Priehľadné body sa rozlišujú podľa alfa kanála. Nepriehľadný bod sa preto už nestane priehľadným len preto, že má rovnakú farbu ako priehľadný bod.</li>
+<li>Pri opakovanom použití toho istého dekodéra sa údaje predchádzajúcej animácie neprenesú do ďalšej. V staršej verzii mohlo načítanie väčšieho obrázka po menšom spôsobiť chybu.</li>
+<li>Počet opakovaní animácie sa načíta aj z rozšírenia <code>ANIMEXTS1.0</code>. Opravené bolo aj čítanie blokov, ktoré vstupný prúd poskytuje po častiach.</li>
+<li>Pri ukladaní animácie bez jedinej snímky vráti metóda <code>finish</code> triedy <code>AnimatedGifEncoder</code> hodnotu <code>false</code>.</li>
+</ul>
+
+<p>Bol dokončený prepis pomocných tried <code>GifDecoder</code> a <code>AnimatedGifEncoder</code>. Rámec GRobot teraz používa vlastnú implementáciu čítania obrázkov a animácií vo formátoch GIF87a a GIF89a a ich zápisu vo formáte GIF89a.</p>
+
+<ul>
+<li>Pri opakovanom použití toho istého dekodéra sa údaje predchádzajúcej animácie neprenesú do ďalšej. V staršej verzii mohlo načítanie väčšieho obrázka po menšom spôsobiť chybu.</li>
+<li>Počet opakovaní animácie sa načíta aj z rozšírenia <code>ANIMEXTS1.0</code>. Opravené bolo aj čítanie blokov, ktoré vstupný prúd poskytuje po častiach.</li>
+<li>Pri ukladaní animácie bez jedinej snímky vráti metóda <code>finish</code> triedy <code>AnimatedGifEncoder</code> hodnotu <code>false</code>.</li>
+</ul>
+
+<p>Aktualizované boli aj informácie o pôvode a licenciách použitých súčastí v súbore <code>THIRD-PARTY-NOTICES.txt</code>.</p>
 
 
 <h3>Verzia 2.27</h3>
